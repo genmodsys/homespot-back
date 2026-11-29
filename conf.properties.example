@@ -1,0 +1,23 @@
+# stay at backend after login
+# REDIRECTION_URL = http://127.0.0.1:8080/albums
+
+# Default redirect to the frontend
+# REDIRECTION_URL = http://127.0.0.1:4200
+
+# allow the frontend from this ip range
+# CORS_ALLOW = http://192.168.0.*:*
+
+# for large amount of albums set MAX_IMPORTS high
+# and IMPORT_TRACKS to false
+# MAX_IMPORTS = 20
+# IMPORT_TRACKS = true
+
+# opens STARTUP_URL
+# OPEN_BROWSER = true
+
+# no need for authentication at first,
+# if requests only relate to local database
+# STARTUP_URL=http://127.0.0.1:8080/albums
+
+# Default Spotify Login
+# STARTUP_URL = http://127.0.0.1:8080/sp/status
