@@ -70,7 +70,7 @@ Most actions are simple GET requests like get albums, play or play album
 
   `http://127.0.0.1:8080/sp/play`
 
-  `http://192.168.0.199:8080/sp/play?uri=spotify:album:3ZsCBY6P5IGezYZCEUx60a`
+  `http://127.0.0.1:8080/sp/play?uri=spotify:album:3ZsCBY6P5IGezYZCEUx60a`
 
 ## Local Database
 
@@ -121,6 +121,7 @@ Configuration parameters are in `config.properties`
 | `STARTUP_URL` | Go to Spotify Login or start without authentication |
 
 **Note:** Importing a large number of albums with their tracks at once may result in Spotify rate limiting ("Too Many Requests") and block the account temporarily.
+The WEB-API access - you still will be able to listen music.
 
 Default values are safe enough for a try-out.
 
