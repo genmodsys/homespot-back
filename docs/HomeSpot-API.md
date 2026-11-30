@@ -199,6 +199,7 @@ Spotify authentication must be done before.
 
   GET                     `/sp/playtrack?uri={uri}`        Play an individual
                                                            Spotify track
+                                                           
   --------------------------------------------------------------------------------
 
 ## GET `/sp/queue`
