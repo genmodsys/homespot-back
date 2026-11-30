@@ -51,6 +51,7 @@ This only if searching by Spotify URI instead of id and the album is not in the 
   PUT                     `/albums/tracks?uri={uri}`       Import tracks of an album
 
   DELETE                  `/albums/{id}`                   Delete an album
+  
   --------------------------------------------------------------------------------
 
 ## GET `/home`
@@ -117,9 +118,6 @@ The covers are saved with database id, so clear the cache when you delete album 
 curl http://127.0.0.1:8080/albums/123/cover \
   --output cover.jpg
 ```
-
-Response headers: `Content-Type: image/jpeg`,
-`Cache-Control: max-age=2592000`.
 
 ## GET `/albums/similar/{artistName}`
 
@@ -318,8 +316,6 @@ playback behavior are determined by `SpotifyService.play(uri)`.
 curl -G http://127.0.0.1:8080/sp/play \
   --data-urlencode "spotify:album:0PwuOsIEnZ5qUFeE5fEEXp"
 ```
-
-If `uri` is omitted, an empty string is passed.
 
 
 ## GET `/sp/playalbumtrack?uri={uri}`
