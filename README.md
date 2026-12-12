@@ -17,6 +17,8 @@ A search for similarities does a search on music-map.de with a given artist and 
 
 An alarm clock may be set per day with optional starting a defined album, otherwise the current queue.
 
+Also a sleep timer is available.
+
 Albums can be rated by number.
 
 
