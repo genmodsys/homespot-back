@@ -24,7 +24,7 @@ public class HomespotApplication {
 	public static boolean importTracks = false;
 	public static String redirectionUrl = "http://127.0.0.1:4200";
 	
-	public static String corsAllow = "http://192.168.0.*:*,http;//127.0.0.1:4200,http;//localhost:4200";
+	public static String corsAllow = "http://192.168.0.*:*,http;//127.0.0.1:4200";
 	
 	private static String startupUrl = "http://127.0.0.1:8080/sp/status";
 	
@@ -56,7 +56,7 @@ public class HomespotApplication {
 			importTracks = Boolean.valueOf(props.getProperty("IMPORT_TRACKS", "false"));
 			logger.debug("IMPORT_TRACKS: " + importTracks);
 
-			corsAllow = props.getProperty("CORS_ALLOW", "http://192.168.0.*:*,http;//127.0.0.1:4200,http;//localhost:4200");
+			corsAllow = props.getProperty("CORS_ALLOW", "http://192.168.0.*:*,http;//127.0.0.1:4200");
 			logger.debug("CORS_ALLOW: " + corsAllow);
 
 			openBrowser = Boolean.valueOf(props.getProperty("OPEN_BROWSER", "true"));
@@ -90,7 +90,9 @@ public class HomespotApplication {
 	            } else if (os.contains("mac")) {
 	                Runtime.getRuntime().exec("open " + startupUrl);
 	            } else {
-	                Runtime.getRuntime().exec("xdg-open " + startupUrl);
+	            	Runtime.getRuntime().exec(new String[] { "firefox", startupUrl });
+
+//	                Runtime.getRuntime().exec("xdg-open " + startupUrl);
 	            }
 	        } catch (IOException e) {
 				logger.debug("Failed to find browser. Open manually: " + startupUrl);
