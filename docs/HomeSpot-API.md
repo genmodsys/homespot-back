@@ -387,3 +387,74 @@ curl -X PUT http://127.0.0.1:8080/settings/device \
   }'
 ```
 
+
+------------------------------------------------------------------------
+
+# 4. PlaybackScheduleController
+
+Set an alarm clock for day MONDAY to SUNDAY and time, the album URI to start is optional.
+If not set the actual queue will start.
+
+
+## GET `/settings/playback`
+
+```bash
+curl http://127.0.0.1:8080/settings/playback
+```
+
+Returns a JSON array of all weekdays as `PlaybackSchedule` objects.
+
+
+## PUT `/settings/playback`
+
+To activate set active: true
+Returns a list of all weekdays.
+
+```bash
+curl -X 'PUT' \
+  'http://127.0.0.1:8080/settings/playback' \
+  -H 'Content-Type: application/json' \
+  -d '[
+  {
+    "active": true,
+    "albumUri": "spotify:album:7uBQaO7vTO0Ixj1vU8Dkf8",
+    "dayOfWeek": "MONDAY",
+    "time": "07:05:00"
+  }
+]'
+```
+
+
+------------------------------------------------------------------------
+
+# 4. SleepScheduleController
+
+Set a sleep timer with DateTime.
+
+
+## GET `/settings/sleep`
+
+Retrieve current sleep time if set
+
+```bash
+curl http://127.0.0.1:8080/settings/sleep
+```
+
+Returns a `SleepSchedule` with sleepTime when set or an empty object.
+
+
+## PUT `/settings/sleep`
+
+
+```bash
+curl -X 'PUT' \
+  'http://127.0.0.1:8080/settings/sleep' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "sleepTime": "2026-12-13T20:30",
+  "active": true
+}'
+```
+
+Returns the new `SleepSchedule`
+
