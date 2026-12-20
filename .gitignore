@@ -1,0 +1,9 @@
+/target/
+/application.yml.example
+/cache/
+/data/
+/.classpath
+/.factorypath
+/.project
+/application.yml
+/homespotapp.log
