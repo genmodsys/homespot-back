@@ -3,7 +3,7 @@
 	<Appenders>
 		<Console name="Console" target="SYSTEM_OUT">
 			<PatternLayout
-				pattern="[%d{HH:mm:ss} %highlight{%-5level } (%F:%L)]  %m%n" />
+				pattern="[%d{yyyy-MM-dd HH:mm:ss} %highlight{%-5level } (%F:%L)]  %m%n" />
 		</Console>
 		<File name="File" fileName="homespotapp.log">
 			<PatternLayout
